@@ -140,9 +140,9 @@ const EN = {
   "info.cibo.testo":
     "No problem: vegetarian, vegan and gluten-free menus are available. " +
     "Just let us know in the RSVP form, along with any allergies.",
-  "info.lista": "Gift list",
-  "info.lista.testo": "The most important thing for us is having you there.",
-  "info.lista.dafare": "Gift list / bank details: coming soon.",
+  "info.lista": "Wedding gift",
+  "info.lista.testo": "The greatest gift for us is having you with us on our special day. If you'd like, though, you can contribute to our honeymoon in Japan: we leave right after the wedding, on the morning of Monday 3 May.",
+  "info.lista.dafare": "Bank details (IBAN) for contributions: coming soon.",
   "info.foto": "Photos of the day",
   "info.foto.dafare": "Hashtag or shared album: to be confirmed.",
 
