@@ -681,6 +681,68 @@ img { max-width: 100%; display: block; }
 .field[hidden] { display: none; }
 .field__nota { width: 100%; margin: -.4rem 0 .2rem; font-size: .9rem; color: var(--muted); }
 
+/* RSVP: le altre persone per cui si risponde */
+.ospiti { gap: .7rem; }
+.ospiti .field__nota { margin: -.2rem 0 0; }
+.ospiti__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+.ospiti__lista:empty { display: none; }
+.ospite {
+  position: relative;
+  display: grid;
+  gap: .4rem;
+  padding: 1rem 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+}
+.ospite input[type="text"] { background: var(--white); }
+.ospite label:not(:first-of-type) { margin-top: .5rem; }
+.ospite.is-invalid input[data-campo="nome"] { border-color: var(--error); }
+.ospite__togli {
+  position: absolute;
+  top: .3rem;
+  right: .3rem;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.ospite__togli:hover, .ospite__togli:focus-visible { color: var(--error); background: var(--tint); outline: none; }
+.ospiti__aggiungi {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  padding: .5rem 1.2rem .5rem .6rem;
+  border: 1px dashed var(--sage);
+  border-radius: 999px;
+  background: none;
+  color: var(--sage-dark);
+  font-family: var(--sans);
+  font-size: .95rem;
+  cursor: pointer;
+  transition: background .2s;
+}
+.ospiti__aggiungi:hover, .ospiti__aggiungi:focus-visible { background: var(--tint); outline: none; }
+.ospiti__aggiungi[hidden] { display: none; }
+.ospiti__piu {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--sage);
+  color: var(--white);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
 /* Footer */
 .footer {
   text-align: center;

@@ -156,7 +156,12 @@ const EN = {
   "rsvp.si": "Yes, with pleasure",
   "rsvp.no": "Sadly, no",
   "rsvp.facoltativo": "Optional",
-  "rsvp.esigenze": "Dietary requirements or allergies",
+  "rsvp.esigenze": "Your dietary requirements or allergies",
+  "rsvp.altri": "Are you replying for anyone else?",
+  "rsvp.altri.nota": "If you're also replying for people invited with you, add each of them with their full name.",
+  "rsvp.altri.aggiungi": "Add a person",
+  "rsvp.altri.togli": "Remove this person",
+  "rsvp.altri.esigenze": "Dietary requirements or allergies",
   "rsvp.esigenze.esempio": "E.g. vegetarian, coeliac, nut allergy…",
   "rsvp.navetta": "Will you take the shuttle bus from Bergamo?",
   "rsvp.navetta.nota": "Outward at 11:00 from Bergamo railway station, back at midnight from Portico del Seminario to the station.",
@@ -193,6 +198,7 @@ const MESSAGGI = {
     "rsvp.anteprima": "Le conferme non sono ancora aperte: le attiveremo insieme agli inviti. Grazie!",
     "rsvp.invio": "Invio in corso…",
     "rsvp.errore.invio": "Non siamo riusciti a inviare la risposta: controlla la connessione e riprova.",
+    "rsvp.errore.ospiti": "Scrivi nome e cognome di ogni persona che hai aggiunto.",
     "rsvp.grazie.si": "Grazie! Non vediamo l'ora di festeggiare con te.",
     "rsvp.grazie.no": "Grazie per averci avvisato, ci mancherai!",
     "calendario.titolo": "Matrimonio Annalisa & Piero",
@@ -211,6 +217,7 @@ const MESSAGGI = {
     "rsvp.anteprima": "RSVPs aren't open yet: we'll open them when the invitations go out. Thank you!",
     "rsvp.invio": "Sending…",
     "rsvp.errore.invio": "We couldn't send your reply: please check your connection and try again.",
+    "rsvp.errore.ospiti": "Please write the full name of each person you added.",
     "rsvp.grazie.si": "Thank you! We can't wait to celebrate with you.",
     "rsvp.grazie.no": "Thank you for letting us know, we'll miss you!",
     "calendario.titolo": "Annalisa & Piero's wedding",
@@ -220,7 +227,7 @@ const MESSAGGI = {
 const Lingua = (() => {
   const LINGUE = ["it", "en"];
   const ATTRIBUTI = ["alt", "placeholder", "title", "aria-label", "content"];
-  const originali = new Map(); // elemento -> testo italiano (innerHTML e attributi)
+  const originali = new WeakMap(); // elemento -> testo italiano (innerHTML e attributi)
   let attuale = "it";
 
   function ricorda(el) {
@@ -231,21 +238,25 @@ const Lingua = (() => {
     return testo;
   }
 
-  function applica(lingua) {
-    attuale = LINGUE.includes(lingua) ? lingua : "it";
+  // traduce i testi dentro "radice" (la pagina intera, o un pezzo aggiunto dopo) nella lingua attuale
+  function traduci(radice) {
     const en = attuale === "en";
-    document.documentElement.lang = attuale;
-
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
+    radice.querySelectorAll("[data-i18n]").forEach((el) => {
       const it = ricorda(el).html;
       el.innerHTML = en ? EN[el.dataset.i18n] || it : it;
     });
     for (const a of ATTRIBUTI) {
-      document.querySelectorAll(`[data-i18n-${a}]`).forEach((el) => {
+      radice.querySelectorAll(`[data-i18n-${a}]`).forEach((el) => {
         const it = ricorda(el)[a];
         el.setAttribute(a, en ? EN[el.getAttribute(`data-i18n-${a}`)] || it : it);
       });
     }
+  }
+
+  function applica(lingua) {
+    attuale = LINGUE.includes(lingua) ? lingua : "it";
+    document.documentElement.lang = attuale;
+    traduci(document);
     document.querySelectorAll(".lang__btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === attuale)));
     document.dispatchEvent(new CustomEvent("cambiolingua", { detail: attuale }));
   }
@@ -281,6 +292,7 @@ const Lingua = (() => {
     get attuale() {
       return attuale;
     },
+    traduci,
     // i nomi dei luoghi in inglese stanno in EN, insieme agli altri testi della pagina
     t: (chiave) => MESSAGGI[attuale][chiave] || (attuale === "en" && EN[chiave]) || MESSAGGI.it[chiave],
   };

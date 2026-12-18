@@ -330,21 +330,67 @@ const status = document.getElementById("rsvp-status");
 const attendingOnly = form.querySelectorAll("[data-if-attending]");
 const navettaOnly = form.querySelector("[data-if-navetta]");
 
+// le altre persone per cui si risponde: ognuna con nome e cognome ed eventuali esigenze alimentari
+const ospiti = form.querySelector(".ospiti__lista");
+const aggiungiOspite = form.querySelector(".ospiti__aggiungi");
+const modelloOspite = document.getElementById("ospite-modello");
+const MAX_OSPITI = 9; // con chi risponde, al massimo 10 persone
+let contaOspiti = 0; // solo per dare ai campi id sempre diversi
+let postiToccati = false; // finché non li cambia a mano, i posti in navetta seguono il numero di persone
+
 // mostra solo le domande che servono: niente dettagli se non viene, niente posti se non prende la navetta
 function aggiornaModulo() {
   const coming = form.elements.presenza.value !== "No";
   const navetta = form.elements.navetta.value;
   attendingOnly.forEach((el) => (el.hidden = !coming));
   navettaOnly.hidden = !coming || !navetta || navetta === "No";
+  aggiungiOspite.hidden = ospiti.children.length >= MAX_OSPITI;
+  const persone = 1 + ospiti.children.length;
+  form.elements.posti_navetta.max = persone;
+  if (!postiToccati || Number(form.elements.posti_navetta.value) > persone) form.elements.posti_navetta.value = persone;
 }
 
+aggiungiOspite.addEventListener("click", () => {
+  const riga = modelloOspite.content.firstElementChild.cloneNode(true);
+  const n = ++contaOspiti;
+  riga.querySelectorAll("input[data-campo]").forEach((input) => {
+    input.id = `r-ospite-${n}-${input.dataset.campo}`;
+    riga.querySelector(`label[data-per="${input.dataset.campo}"]`).htmlFor = input.id;
+  });
+  Lingua.traduci(riga);
+  ospiti.appendChild(riga);
+  riga.querySelector("input").focus();
+  aggiornaModulo();
+});
+
+ospiti.addEventListener("click", (e) => {
+  const togli = e.target.closest(".ospite__togli");
+  if (!togli) return;
+  togli.closest(".ospite").remove();
+  aggiungiOspite.focus();
+  aggiornaModulo();
+});
+
 form.addEventListener("change", aggiornaModulo);
+form.elements.posti_navetta.addEventListener("input", () => (postiToccati = true));
+
+function svuotaModulo() {
+  form.reset();
+  ospiti.replaceChildren();
+  postiToccati = false;
+  aggiornaModulo();
+}
 
 // i messaggi restano nella lingua in cui sono stati scritti: al cambio lingua li tolgo
 document.addEventListener("cambiolingua", () => {
   status.textContent = "";
   status.classList.remove("is-error");
 });
+
+function errore(chiave) {
+  status.textContent = Lingua.t(chiave);
+  status.classList.add("is-error");
+}
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -358,50 +404,59 @@ form.addEventListener("submit", (e) => {
     if (!ok) valid = false;
   });
   if (!form.elements.presenza.value) valid = false;
-
-  if (!valid) {
-    status.textContent = Lingua.t("rsvp.errore");
-    status.classList.add("is-error");
-    return;
-  }
+  if (!valid) return errore("rsvp.errore");
 
   const data = new FormData(form);
   const coming = data.get("presenza") === "Sì";
-  const lines = [
-    `Nome: ${data.get("nome")}`,
-    `Contatto: ${data.get("contatto")}`,
-    `Presenza: ${data.get("presenza")}`,
-  ];
+  const testo = (k) => (data.get(k) || "").trim();
+
+  // persone aggiunte: le righe lasciate vuote non contano, quelle senza nome vanno completate
+  const altri = [];
+  let ospitiOk = true;
+  [...ospiti.children].forEach((riga) => {
+    const nome = riga.querySelector('[data-campo="nome"]').value.trim();
+    const esigenze = riga.querySelector('[data-campo="esigenze"]').value.trim();
+    riga.classList.toggle("is-invalid", coming && !nome && esigenze !== "");
+    if (!coming || (!nome && !esigenze)) return;
+    if (!nome) ospitiOk = false;
+    altri.push({ nome, esigenze });
+  });
+  if (!ospitiOk) return errore("rsvp.errore.ospiti");
+
+  // la risposta finisce in una riga del Foglio Google degli sposi (le colonne hanno questi nomi)
+  const invio = new URLSearchParams();
+  invio.append("nome", testo("nome"));
+  invio.append("contatto", testo("contatto"));
+  invio.append("presenza", testo("presenza"));
   if (coming) {
-    lines.push(
-      `Esigenze alimentari: ${data.get("esigenze_alimentari") || "-"}`,
-      `Navetta: ${data.get("navetta") || "non indicato"}`
-    );
-    if (data.get("navetta") && data.get("navetta") !== "No") lines.push(`Posti in navetta: ${data.get("posti_navetta")}`);
+    // con più persone, le esigenze alimentari dicono di chi sono: «Mario Rossi: vegetariano; Lucia Bianchi: celiachia»
+    const tutte = [{ nome: testo("nome"), esigenze: testo("esigenze_alimentari") }, ...altri];
+    const esigenze = altri.some((o) => o.esigenze)
+      ? tutte.filter((o) => o.esigenze).map((o) => `${o.nome}: ${o.esigenze}`).join("; ")
+      : testo("esigenze_alimentari");
+    invio.append("persone", String(tutte.length));
+    invio.append("accompagnatori", altri.map((o) => o.nome).join(", "));
+    invio.append("esigenze_alimentari", esigenze);
+    invio.append("navetta", testo("navetta"));
+    // i posti in navetta non possono essere più delle persone (le righe lasciate vuote non contano)
+    const posti = Math.min(Math.max(1, parseInt(testo("posti_navetta"), 10) || 1), tutte.length);
+    if (testo("navetta") && testo("navetta") !== "No") invio.append("posti_navetta", String(posti));
   }
-  lines.push(`Messaggio: ${data.get("messaggio") || "-"}`);
+  invio.append("messaggio", testo("messaggio"));
+  invio.append("lingua", document.documentElement.lang);
 
   // campo trappola invisibile: lo compilano solo i programmi che mandano spam
   if (data.get("sito_web")) {
     status.textContent = Lingua.t(coming ? "rsvp.grazie.si" : "rsvp.grazie.no");
-    form.reset();
+    svuotaModulo();
     return;
   }
 
   if (!CONFIG.rsvpUrl) {
-    console.info("RSVP (anteprima, non inviato):\n" + lines.join("\n"));
+    console.info("RSVP (anteprima, non inviato):\n" + [...invio].map(([k, v]) => `${k}: ${v}`).join("\n"));
     status.textContent = Lingua.t("rsvp.anteprima");
     return;
   }
-
-  // la risposta finisce in una riga del Foglio Google degli sposi
-  const invio = new URLSearchParams();
-  const campi = coming
-    ? ["nome", "contatto", "presenza", "esigenze_alimentari", "navetta", "messaggio"]
-    : ["nome", "contatto", "presenza", "messaggio"];
-  campi.forEach((k) => invio.append(k, (data.get(k) || "").trim()));
-  if (coming && data.get("navetta") && data.get("navetta") !== "No") invio.append("posti_navetta", data.get("posti_navetta"));
-  invio.append("lingua", document.documentElement.lang);
 
   const bottone = form.querySelector('button[type="submit"]');
   bottone.disabled = true;
@@ -409,14 +464,9 @@ form.addEventListener("submit", (e) => {
   fetch(CONFIG.rsvpUrl, { method: "POST", mode: "no-cors", body: invio })
     .then(() => {
       status.textContent = Lingua.t(coming ? "rsvp.grazie.si" : "rsvp.grazie.no");
-      form.reset();
-      postiToccati = false;
-      aggiornaModulo();
+      svuotaModulo();
     })
-    .catch(() => {
-      status.textContent = Lingua.t("rsvp.errore.invio");
-      status.classList.add("is-error");
-    })
+    .catch(() => errore("rsvp.errore.invio"))
     .finally(() => {
       bottone.disabled = false;
     });

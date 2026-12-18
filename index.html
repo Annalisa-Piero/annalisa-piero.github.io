@@ -9,7 +9,7 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 60V30a24 24 0 0 1 48 0v30' fill='none' stroke='%237d8a6a' stroke-width='5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/fonts.css?v=1">
-  <link rel="stylesheet" href="css/style.css?v=47">
+  <link rel="stylesheet" href="css/style.css?v=48">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -443,9 +443,26 @@
         </fieldset>
 
         <div class="field" data-if-attending>
-          <label for="r-diet" data-i18n="rsvp.esigenze">Esigenze alimentari o allergie</label>
+          <label for="r-diet" data-i18n="rsvp.esigenze">Le tue esigenze alimentari o allergie</label>
           <input id="r-diet" name="esigenze_alimentari" type="text" placeholder="Es. vegetariano, celiachia, allergia alle noci…" data-i18n-placeholder="rsvp.esigenze.esempio">
         </div>
+
+        <!-- altre persone per cui si risponde: le righe le aggiunge js/main.js dal modello qui sotto -->
+        <fieldset class="field ospiti" data-if-attending>
+          <legend data-i18n="rsvp.altri">Rispondi anche per altre persone?</legend>
+          <p class="field__nota" data-i18n="rsvp.altri.nota">Se confermi anche per chi è invitato con te, aggiungi ogni persona con nome e cognome.</p>
+          <ol class="ospiti__lista"></ol>
+          <button class="ospiti__aggiungi" type="button"><span class="ospiti__piu" aria-hidden="true">+</span> <span data-i18n="rsvp.altri.aggiungi">Aggiungi una persona</span></button>
+        </fieldset>
+        <template id="ospite-modello">
+          <li class="ospite">
+            <button class="ospite__togli" type="button" aria-label="Togli questa persona" data-i18n-aria-label="rsvp.altri.togli">&times;</button>
+            <label data-per="nome" data-i18n="rsvp.nome">Nome e cognome</label>
+            <input data-campo="nome" type="text" autocomplete="off">
+            <label data-per="esigenze" data-i18n="rsvp.altri.esigenze">Esigenze alimentari o allergie</label>
+            <input data-campo="esigenze" type="text" placeholder="Facoltativo" data-i18n-placeholder="rsvp.facoltativo">
+          </li>
+        </template>
 
         <fieldset class="field field--choice" data-if-attending>
           <legend data-i18n="rsvp.navetta">Userai la navetta da Bergamo?</legend>
@@ -484,7 +501,7 @@
   <script src="assets/vendor/d3-geo.min.js"></script>
   <script src="assets/vendor/topojson-client.min.js"></script>
   <script src="assets/vendor/mondo-110m.js"></script>
-  <script src="js/lingue.js?v=19"></script>
-  <script src="js/main.js?v=19"></script>
+  <script src="js/lingue.js?v=20"></script>
+  <script src="js/main.js?v=20"></script>
 </body>
 </html>
