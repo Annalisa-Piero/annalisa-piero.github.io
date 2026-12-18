@@ -148,7 +148,7 @@ const EN = {
 
   "rsvp.eyebrow": "Will you be there?",
   "rsvp.titolo": "RSVP",
-  "rsvp.scadenza": 'Please reply by <span class="tbd">— date to be confirmed</span>.',
+  "rsvp.scadenza": "Please reply by <strong>31 March 2027</strong>.",
   "rsvp.nome": "Full name",
   "rsvp.contatto": "Email or phone",
   "rsvp.presenza": "Will you join us?",
