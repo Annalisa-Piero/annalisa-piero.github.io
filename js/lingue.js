@@ -155,8 +155,6 @@ const EN = {
   "rsvp.presenza": "Will you join us?",
   "rsvp.si": "Yes, with pleasure",
   "rsvp.no": "Sadly, no",
-  "rsvp.persone": "How many people (including you)?",
-  "rsvp.accompagnatori": "Names of those coming with you",
   "rsvp.facoltativo": "Optional",
   "rsvp.esigenze": "Dietary requirements or allergies",
   "rsvp.esigenze.esempio": "E.g. vegetarian, coeliac, nut allergy…",

@@ -329,7 +329,6 @@ const form = document.getElementById("rsvp-form");
 const status = document.getElementById("rsvp-status");
 const attendingOnly = form.querySelectorAll("[data-if-attending]");
 const navettaOnly = form.querySelector("[data-if-navetta]");
-let postiToccati = false; // finché non li cambia a mano, i posti in navetta seguono il numero di persone
 
 // mostra solo le domande che servono: niente dettagli se non viene, niente posti se non prende la navetta
 function aggiornaModulo() {
@@ -337,14 +336,9 @@ function aggiornaModulo() {
   const navetta = form.elements.navetta.value;
   attendingOnly.forEach((el) => (el.hidden = !coming));
   navettaOnly.hidden = !coming || !navetta || navetta === "No";
-  const persone = Math.max(1, parseInt(form.elements.persone.value, 10) || 1);
-  form.elements.posti_navetta.max = persone;
-  if (!postiToccati || form.elements.posti_navetta.value > persone) form.elements.posti_navetta.value = persone;
 }
 
 form.addEventListener("change", aggiornaModulo);
-form.elements.persone.addEventListener("input", aggiornaModulo);
-form.elements.posti_navetta.addEventListener("input", () => (postiToccati = true));
 
 // i messaggi restano nella lingua in cui sono stati scritti: al cambio lingua li tolgo
 document.addEventListener("cambiolingua", () => {
@@ -380,8 +374,6 @@ form.addEventListener("submit", (e) => {
   ];
   if (coming) {
     lines.push(
-      `Persone: ${data.get("persone")}`,
-      `Accompagnatori: ${data.get("accompagnatori") || "-"}`,
       `Esigenze alimentari: ${data.get("esigenze_alimentari") || "-"}`,
       `Navetta: ${data.get("navetta") || "non indicato"}`
     );
@@ -405,7 +397,7 @@ form.addEventListener("submit", (e) => {
   // la risposta finisce in una riga del Foglio Google degli sposi
   const invio = new URLSearchParams();
   const campi = coming
-    ? ["nome", "contatto", "presenza", "persone", "accompagnatori", "esigenze_alimentari", "navetta", "messaggio"]
+    ? ["nome", "contatto", "presenza", "esigenze_alimentari", "navetta", "messaggio"]
     : ["nome", "contatto", "presenza", "messaggio"];
   campi.forEach((k) => invio.append(k, (data.get(k) || "").trim()));
   if (coming && data.get("navetta") && data.get("navetta") !== "No") invio.append("posti_navetta", data.get("posti_navetta"));
