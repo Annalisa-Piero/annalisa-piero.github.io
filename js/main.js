@@ -27,6 +27,17 @@ document.querySelectorAll(".nav__menu a").forEach((link) =>
   })
 );
 
+// ===== Link a una domanda delle Info utili (es. #navetta): oltre a portarci lì, la aprono =====
+const apriDomanda = (id) => {
+  const domanda = id && document.getElementById(id);
+  if (domanda && domanda.tagName === "DETAILS") domanda.open = true;
+};
+document.addEventListener("click", (e) => {
+  const link = e.target.closest('a[href^="#"]');
+  if (link) apriDomanda(link.hash.slice(1));
+});
+apriDomanda(decodeURIComponent(location.hash.slice(1)));
+
 // ===== I nostri viaggi sul mappamondo =====
 // Ogni <li class="meta" data-luogo="id"> è un posto: diventa un punto sul globo e un nome nella lista.
 // Qui ci sono le coordinate [lon, lat]; i nomi, nelle due lingue, sono in js/lingue.js ("luogo.<id>").
