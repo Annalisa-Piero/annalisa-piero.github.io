@@ -22,7 +22,7 @@ const EN = {
 
   "storia.eyebrow": "The two of us",
   "storia.titolo": "Our story",
-  "storia.incontro": "We met in Frankfurt on 19 September 2020. We were both young trainees who had come to Germany from Brescia and Teramo: far from home, we found each other.",
+  "storia.incontro": "We met in Frankfurt on 19 September 2020. We were both young trainees who had come to Germany, she from Brescia and he from Teramo: far from home, we found each other.",
 
   "viaggi.eyebrow": "Around the world",
   "viaggi.globo": "Globe showing the places we've been",
