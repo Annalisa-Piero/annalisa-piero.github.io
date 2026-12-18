@@ -9,7 +9,7 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 60V30a24 24 0 0 1 48 0v30' fill='none' stroke='%237d8a6a' stroke-width='5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/fonts.css?v=1">
-  <link rel="stylesheet" href="css/style.css?v=46">
+  <link rel="stylesheet" href="css/style.css?v=47">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -271,11 +271,6 @@
       </div>
 
       <ol class="timeline reveal">
-        <li class="timeline__navetta">
-          <time class="when" datetime="2027-05-01T11:00">11:00</time>
-          <h3 data-i18n="giorno.navetta">Navetta</h3>
-          <p data-i18n="giorno.navetta.dove">Partenza dalla stazione di Bergamo</p>
-        </li>
         <li>
           <time class="when" datetime="2027-05-01T12:30">12:30</time>
           <h3 data-i18n="giorno.cerimonia">Cerimonia</h3>
@@ -299,11 +294,6 @@
           <span class="when when--next" data-i18n="giorno.poi">a seguire</span>
           <h3>DJ set &amp; open bar</h3>
           <p data-i18n="giorno.dj">Si balla fino a mezzanotte</p>
-        </li>
-        <li class="timeline__navetta">
-          <time class="when" datetime="2027-05-02T00:00">00:00</time>
-          <h3 data-i18n="giorno.navetta.ritorno">Navetta di ritorno</h3>
-          <p data-i18n="giorno.navetta.ritorno.dove">Dal Portico alla stazione di Bergamo</p>
         </li>
       </ol>
     </section>
@@ -378,7 +368,11 @@
         <article class="card">
           <h3 data-i18n="arrivare.treno">In treno</h3>
           <p data-i18n="arrivare.treno.testo">La stazione principale di riferimento è Bergamo; da lì conviene proseguire in taxi o in auto.</p>
-          <p data-i18n="arrivare.navetta"><strong>Navetta:</strong> parte alle 11:00 dalla stazione di Bergamo e riparte dal Portico a mezzanotte (<a href="#navetta">tutti i dettagli nelle Info utili</a>).</p>
+        </article>
+        <article class="card card--largo">
+          <h3 data-i18n="arrivare.navetta">In navetta</h3>
+          <p data-i18n="arrivare.navetta.testo">Per chi dorme a Bergamo c'è un pullman: parte alle <strong>11:00 dalla stazione di Bergamo</strong> e riparte dal Portico a <strong>mezzanotte</strong>. Il posto si prenota nel modulo di conferma.</p>
+          <p><a href="#navetta" data-i18n="arrivare.navetta.link">Tutti i dettagli nelle Info utili</a></p>
         </article>
       </div>
     </section>
@@ -409,14 +403,6 @@
           <summary data-i18n="info.cibo">Ho esigenze alimentari particolari</summary>
           <p data-i18n="info.cibo.testo">Nessun problema: è previsto un menù anche vegetariano, vegano o senza glutine.
             Indicatelo nel modulo RSVP insieme a eventuali allergie.</p>
-        </details>
-        <details>
-          <summary data-i18n="info.accesso">La location è accessibile?</summary>
-          <p data-i18n="info.accesso.testo">Sì: il Portico del Seminario è senza barriere architettoniche e ha un ascensore per i piani superiori.</p>
-        </details>
-        <details>
-          <summary data-i18n="info.bambini">Posso portare i bambini?</summary>
-          <p class="tbd" data-i18n="dadefinire">Da definire.</p>
         </details>
         <details>
           <summary data-i18n="info.lista">Lista nozze</summary>
@@ -505,7 +491,7 @@
   <script src="assets/vendor/d3-geo.min.js"></script>
   <script src="assets/vendor/topojson-client.min.js"></script>
   <script src="assets/vendor/mondo-110m.js"></script>
-  <script src="js/lingue.js?v=14"></script>
+  <script src="js/lingue.js?v=15"></script>
   <script src="js/main.js?v=18"></script>
 </body>
 </html>

@@ -88,10 +88,6 @@ const EN = {
 
   "giorno.titolo": "The day",
   "giorno.cerimonia": "Ceremony",
-  "giorno.navetta": "Shuttle bus",
-  "giorno.navetta.dove": "Leaves from Bergamo railway station",
-  "giorno.navetta.ritorno": "Shuttle bus back",
-  "giorno.navetta.ritorno.dove": "From Portico del Seminario to Bergamo railway station",
   "giorno.poi": "then",
   "giorno.aperitivo": "In the cloister and the Italian garden",
   "giorno.pranzo": "Lunch",
@@ -125,7 +121,9 @@ const EN = {
     "Alternatively, Milan Linate (about 55 km) or Milan Malpensa (about 100 km).",
   "arrivare.treno": "By train",
   "arrivare.treno.testo": "The main station is Bergamo; from there it's best to continue by taxi or car.",
-  "arrivare.navetta": "<strong>Shuttle bus:</strong> leaves Bergamo railway station at 11:00 and leaves Portico del Seminario at midnight (<a href=\"#navetta\">all the details under Good to know</a>).",
+  "arrivare.navetta": "By shuttle bus",
+  "arrivare.navetta.testo": "For everyone staying in Bergamo there's a coach: it leaves <strong>Bergamo railway station at 11:00</strong> and leaves Portico del Seminario at <strong>midnight</strong>. Book your seat in the RSVP form.",
+  "arrivare.navetta.link": "All the details under Good to know",
 
   "info.eyebrow": "Everything you need to know",
   "info.titolo": "Good to know",
@@ -142,15 +140,11 @@ const EN = {
   "info.cibo.testo":
     "No problem: vegetarian, vegan and gluten-free menus are available. " +
     "Just let us know in the RSVP form, along with any allergies.",
-  "info.accesso": "Is the venue accessible?",
-  "info.accesso.testo": "Yes: Portico del Seminario is step-free and has a lift to the upper floors.",
-  "info.bambini": "Can I bring children?",
   "info.lista": "Gift list",
   "info.lista.testo": "The most important thing for us is having you there.",
   "info.lista.dafare": "Gift list / bank details: coming soon.",
   "info.foto": "Photos of the day",
   "info.foto.dafare": "Hashtag or shared album: to be confirmed.",
-  "dadefinire": "To be confirmed.",
 
   "rsvp.eyebrow": "Will you be there?",
   "rsvp.titolo": "RSVP",
