@@ -22,7 +22,7 @@ const EN = {
 
   "storia.eyebrow": "The two of us",
   "storia.titolo": "Our story",
-  "storia.incontro": "We met in Frankfurt on 19 September 2020. We were both young trainees who had come to Germany, she from Brescia and he from Teramo: far from home, we found each other.",
+  "storia.incontro": "We met in Frankfurt on 19 September 2020. She had come from Brescia, he from Teramo: two young trainees far from home, in a city still waiting to be discovered. That's where our story began.",
 
   "viaggi.eyebrow": "Around the world",
   "viaggi.globo": "Globe showing the places we've been",
@@ -119,8 +119,9 @@ const EN = {
   "arrivare.aereo.testo":
     "<strong>Bergamo Orio al Serio</strong> is the closest airport, about 15 km away.<br>" +
     "Alternatively, Milan Linate (about 55 km) or Milan Malpensa (about 100 km).",
+  "arrivare.aereo.navetta": "From the airport you can get to Bergamo railway station by bus or taxi: from there you can take our shuttle bus, just ask for a seat in the <a href=\"#rsvp\">RSVP form</a>.",
   "arrivare.treno": "By train",
-  "arrivare.treno.testo": "The main station is Bergamo; from there it's best to continue by taxi or car.",
+  "arrivare.treno.testo": "The station to head for is Bergamo. From there you can take our shuttle bus, just ask for a seat in the <a href=\"#rsvp\">RSVP form</a>; otherwise you can continue by taxi.",
   "arrivare.navetta": "By shuttle bus",
   "arrivare.navetta.testo": "For everyone staying in Bergamo there's a coach: it leaves <strong>Bergamo railway station at 11:00</strong> and leaves Portico del Seminario at <strong>midnight</strong>. Book your seat in the RSVP form.",
   "arrivare.navetta.link": "All the details under Good to know",
